@@ -10,13 +10,15 @@ $DOWNLOAD_URL = "https://github.com/fwcd/kotlin-language-server/releases/downloa
 Write-Host "Installing Kotlin Language Server v$KOTLIN_LS_VERSION..."
 
 # Check Java
-try {
-    $javaOutput = (java -version 2>&1 | Where-Object { $_ -match 'version "' } | Select-Object -First 1)
-    Write-Host "Found Java: $javaOutput"
-} catch {
+if (-not (Get-Command java -ErrorAction SilentlyContinue)) {
     Write-Error "Java is required but not found. Install Java 17+ from https://adoptium.net/"
     exit 1
 }
+# java -version writes to stderr; under "Stop", Windows PowerShell 5.1 turns that into a terminating error
+$ErrorActionPreference = "Continue"
+$javaOutput = (java -version 2>&1 | Where-Object { "$_" -match 'version "' } | Select-Object -First 1)
+$ErrorActionPreference = "Stop"
+Write-Host "Found Java: $javaOutput"
 
 # Java 17+ gate: the version is the first quoted token (e.g. "25.0.3"; legacy "1.8.0_292" gives 1)
 $javaMajor = 0
@@ -28,7 +30,7 @@ if ($javaMajor -lt 17) {
 
 # Check if already installed
 $existing = Get-Command "kotlin-language-server" -ErrorAction SilentlyContinue
-if ($existing -and $args -notcontains "--force") {
+if ($existing -and ($args -notcontains "--force") -and ($args -notcontains "-Force")) {
     Write-Host "kotlin-language-server is already installed at: $($existing.Source)"
     Write-Host "Run with -Force to reinstall."
     exit 0

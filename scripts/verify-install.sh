@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 echo "Verifying Kotlin Language Server installation..."
 echo ""
 
@@ -17,7 +18,7 @@ fi
 
 # Check Java
 if command -v java &> /dev/null; then
-    JAVA_VER=$(java -version 2>&1 | head -1)
+    JAVA_VER=$(java -version 2>&1 | head -1 || true)
     echo "✓ Java found: $JAVA_VER"
     PASS=$((PASS + 1))
 else
