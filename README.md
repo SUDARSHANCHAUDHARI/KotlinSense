@@ -48,6 +48,13 @@ Works for any Kotlin or Android developer. No project-specific config needed —
 
 ## Installation
 
+With Claude Code 2.1.275 or later, one line is enough:
+```bash
+/plugin install kotlinsense --marketplace SUDARSHANCHAUDHARI/KotlinSense
+```
+
+On an older version, use two steps.
+
 **Step 1 — Add the marketplace**
 ```bash
 /plugin marketplace add SUDARSHANCHAUDHARI/KotlinSense
