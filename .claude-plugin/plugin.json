@@ -1,6 +1,5 @@
 {
   "name": "kotlinsense",
-  "version": "1.0.0",
   "description": "Kotlin language server for Claude Code. Automatic type-error diagnostics, missing import detection, and code navigation for Android and Kotlin projects.",
   "author": {
     "name": "SUDARSHANCHAUDHARI",

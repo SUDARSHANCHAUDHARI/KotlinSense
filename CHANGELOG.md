@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [Unreleased]
+
+### Fixed
+- Installed copies now get updates: `version` is no longer pinned in the manifests, so Claude Code
+  treats every commit on `main` as a new version (#23)
+
 ## [1.0.0] — 2026-04-06
 
 ### Added

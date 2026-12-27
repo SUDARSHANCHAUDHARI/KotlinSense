@@ -1,6 +1,6 @@
 # KotlinSense
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue)](.claude-plugin/plugin.json)
+[![Release](https://img.shields.io/github/v/release/SUDARSHANCHAUDHARI/KotlinSense?color=blue)](https://github.com/SUDARSHANCHAUDHARI/KotlinSense/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Claude%20Code-blueviolet)
 ![Target](https://img.shields.io/badge/target-Kotlin%20%2F%20Android-brightgreen)
