@@ -9,7 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
-- Plugin icon (`.claude-plugin/icon.png`) for the Claude plugin directory
+- Plugin icon for the Claude plugin directory
 
 ### Fixed
 - Installed copies now get updates: `version` is no longer pinned in the manifests, so Claude Code
